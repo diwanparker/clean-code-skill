@@ -55,20 +55,17 @@ cp -r clean-code-skill/skills/clean-code .agents/skills/clean-code
 
 ```
 clean-code-skill/
-├── SKILL.md                                 # Core operating contract & CC-* rule index
-├── reference.md                             # Master reference portal & tactical examples
-├── references/
-│   ├── 01-macro-architecture.md             # Deep modules, seams, adapters & anti-entropy
-│   ├── 02-code-smells-refactoring.md        # 23 smells, 66 refactorings, 22 GoF patterns
-│   └── 03-enterprise-rules-security.md      # CC-* rules, OWASP security baseline, RFC 2119
+├── .gitignore
+├── LICENSE                                  # MIT License
+├── README.md                                # Setup & installation guide
 └── skills/
-    └── clean-code/                          # Mirror for Agent Skills package managers
-        ├── SKILL.md
-        ├── reference.md
+    └── clean-code/                          # Canonical Agent Skill directory
+        ├── SKILL.md                         # Core operating contract & CC-* rule index
+        ├── reference.md                     # Master reference portal & tactical examples
         └── references/
-            ├── 01-macro-architecture.md
-            ├── 02-code-smells-refactoring.md
-            └── 03-enterprise-rules-security.md
+            ├── 01-macro-architecture.md     # Deep modules, seams, adapters & anti-entropy
+            ├── 02-code-smells-refactoring.md# 23 smells, 66 refactorings, 22 GoF patterns
+            └── 03-enterprise-rules-security.md# CC-* rules, OWASP security baseline, RFC 2119
 ```
 
 ---
