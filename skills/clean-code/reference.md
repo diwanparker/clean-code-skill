@@ -21,10 +21,15 @@ For in-depth explanations, catalogs, and operational playbooks, consult the spec
    *   The 22 Gang of Four (GoF) Design Patterns and selection heuristics
 
 3. **[03-enterprise-rules-security.md](references/03-enterprise-rules-security.md)**
-   *   The Stable `CC-*` Rule System (`CC-NAM`, `CC-FNC`, `CC-ARC`, `CC-ERR`, `CC-SEC`, `CC-TST`)
+   *   The Stable `CC-*` Rule System (`CC-NAM`, `CC-CMT`, `CC-FNC`, `CC-ARC`, `CC-ERR`, `CC-SEC`, `CC-TST`)
    *   Security-by-Design Baseline (OWASP Top 10, NIST SSDF, Boundary Validation)
    *   Indirect Prompt Injection Defense (treating code as passive untrusted data)
    *   Normative Review Language (RFC 2119 / RFC 8174) and Waiver Protocols
+
+4. **[04-principles-naming-comments.md](references/04-principles-naming-comments.md)**
+   *   Complete SOLID (SRP, OCP, LSP, ISP, DIP), DRY vs. Rule of Three, DbC vs. Defensive Programming, Law of Demeter, CCP
+   *   6 Bad Naming Anti-Patterns, 6 Good Naming Practices & Multi-Language Letter Case Matrix
+   *   Comment Taxonomy (10 Bad vs. 5 Good Comment Categories)
 
 ---
 
@@ -33,6 +38,7 @@ For in-depth explanations, catalogs, and operational playbooks, consult the spec
 Examples below illustrate language-agnostic clean code principles. Adapt syntax to your project's idiom (`isActive` in TypeScript/Java, `is_active` in Python, `active?` in Ruby).
 
 ### 1. Naming Guidance (`CC-NAM`)
+*For the 6 bad-naming anti-patterns, 6 good-naming practices, and multi-language letter-case matrix, see [references/04-principles-naming-comments.md](references/04-principles-naming-comments.md).*
 - **Reveal Intent**: Names must answer what this is, why it exists, and how it is used.
 - **Specific over Generic**: Ban default filler words: `data`, `info`, `thing`, `stuff`, `process`, `manager`, `helper`, `util`, `temp`, `value`, `obj`. Use domain terminology consistently.
 - **Action Verbs for Functions**: Describe the exact action:
@@ -74,7 +80,8 @@ Examples below illustrate language-agnostic clean code principles. Adapt syntax 
   ```
 - **Fail Fast & Explicit Context**: Validate assumptions early. Attach diagnostic context to errors (entity ID, attempted operation, reason).
 
-### 4. Comments & Code Self-Documentation
+### 4. Comments & Code Self-Documentation (`CC-CMT`)
+*For the full 10 Bad Comments vs. 5 Good Comments taxonomy, see [references/04-principles-naming-comments.md](references/04-principles-naming-comments.md).*
 - **Comments are not deodorants**: Do not use comments to compensate for bad naming or messy code. Refactor the code first.
 - **Valid Comments**:
   *   Legal notices and license headers.

@@ -3,9 +3,9 @@
 A unified, language-agnostic engineering standard and refactoring playbook for software engineers and coding agents.
 
 This skill integrates:
-* **Tactical Clean Code**: Naming, Single Level of Abstraction (SLA), guard clauses, parameter economy, and Test-Driven Development (TDD).
-* **Macro-Architecture & Deep Modules**: Principles from John Ousterhout (*A Philosophy of Software Design*) and Michael Feathers (*Working Effectively with Legacy Code*).
-* **Refactoring Catalog**: 23 Code Smells taxonomy, 66 Refactoring Techniques, and 22 Gang of Four (GoF) Design Patterns.
+* **Tactical Clean Code**: Naming & multi-language letter-case standards, comment hygiene, Single Level of Abstraction (SLA), guard clauses, parameter economy, and Test-Driven Development (TDD).
+* **Design & Macro-Architecture**: Complete SOLID (SRP, OCP, LSP, ISP, DIP), DRY vs. Rule of Three, Design by Contract, Law of Demeter, and Deep Modules (John Ousterhout, Michael Feathers).
+* **Refactoring Catalog**: 23 Code Smells + supplemental complexity indicators, 66 Refactoring Techniques, behavior-preserving refactoring guardrails, and 22 Gang of Four (GoF) Design Patterns.
 * **Enterprise Quality & Security**: Stable `CC-*` Rule System, OWASP Top 10 security-by-design, RFC 2119 review governance, and boundary input sanitization.
 
 ---
@@ -63,9 +63,10 @@ clean-code-skill/
         ├── SKILL.md                         # Core operating contract & CC-* rule index
         ├── reference.md                     # Master reference portal & tactical examples
         └── references/
-            ├── 01-macro-architecture.md     # Deep modules, seams, adapters & anti-entropy
-            ├── 02-code-smells-refactoring.md# 23 smells, 66 refactorings, 22 GoF patterns
-            └── 03-enterprise-rules-security.md# CC-* rules, OWASP security baseline, RFC 2119
+            ├── 01-macro-architecture.md         # Deep modules, seams, adapters & anti-entropy
+            ├── 02-code-smells-refactoring.md    # 23 smells, 66 refactorings, guardrails, 22 GoF patterns
+            ├── 03-enterprise-rules-security.md  # CC-* rules, OWASP security baseline, RFC 2119
+            └── 04-principles-naming-comments.md # SOLID, DRY/DbC/LoD, naming, letter-case & comments
 ```
 
 ---
@@ -74,10 +75,11 @@ clean-code-skill/
 
 ### 1. The `CC-*` Stable Rule System
 Use standardized rule IDs during PR reviews, linter configurations, and discussions:
-* **`CC-NAM` (Naming)**: Intent-revealing names, action-oriented functions, predicate booleans, plural collections.
+* **`CC-NAM` (Naming)**: Intent-revealing names, action-oriented functions, predicate booleans, plural collections, consistent domain vocabulary & idiomatic case (`CC-NAM-005`).
+* **`CC-CMT` (Comments)**: Explain *why*, never *what*; ban commented-out code, journals/bylines, noise, and closing-brace markers (`CC-CMT-001`).
 * **`CC-FNC` (Functions)**: Single level of abstraction, $\le 3$ parameters, no boolean behavior flags, command-query separation (CQS).
-* **`CC-ARC` (Architecture)**: Deep module preference, Two-Adapter Rule (YAGNI on seams), dependency ingestion at boundaries.
-* **`CC-ERR` (Flow/Error)**: Guard clauses first, explicit typed errors, fail fast at boundaries.
+* **`CC-ARC` (Architecture)**: Deep module preference, Two-Adapter Rule (YAGNI on seams), dependency ingestion at boundaries, directional dependency (`CC-ARC-004`).
+* **`CC-ERR` (Flow/Error)**: Guard clauses first, explicit typed errors, no swallowed exceptions (`CC-ERR-003`), fail fast at boundaries (`CC-ERR-004`).
 * **`CC-SEC` (Security)**: Boundary validation (OWASP), zero hardcoded secrets, safe error exposure without leaking stack traces.
 * **`CC-TST` (Testing)**: Public seam verification, deterministic and hermetic test suites, TDD Red-Green-Refactor cycle.
 

@@ -13,6 +13,10 @@ Use explicit rule IDs during code reviews, PR comments, and linters to eliminate
 *   **`CC-NAM-002` [MUST] Action-Oriented Functions**: Function names MUST describe the action or computation performed (`calculate_total`, `fetch_user`), never vague nouns (`do_calc`, `user_process`).
 *   **`CC-NAM-003` [SHOULD] Predicate Booleans**: Boolean identifiers SHOULD read like questions or assertions (`isActive`, `hasPermission`, `canProceed`).
 *   **`CC-NAM-004` [MUST] Plural Collections**: Arrays, lists, sets, and maps MUST use plural nouns or collective terms (`users`, `userMap`).
+*   **`CC-NAM-005` [MUST] Consistent Vocabulary & Idiomatic Case**: Use one word per concept across modules; forbid Hungarian/type encoding, non-idiomatic interface prefixes (e.g. `I` in Java/TS/Dart), and gratuitous prefixes; follow target-language letter-case standards.
+
+### Comments & Self-Documentation (`CC-CMT`)
+*   **`CC-CMT-001` [MUST] Explain Why, Not What**: Do NOT use comments as crutches for unclear code or keep commented-out code, journal/byline attributions, noise, or closing-brace markers. Only permit legal headers, architectural/domain *why* rationale, non-trivial algorithm clarification, unavoidable consequence warnings, and ticket-linked TODOs.
 
 ### Function & Method Design (`CC-FNC`)
 *   **`CC-FNC-001` [MUST] Single Level of Abstraction (SLA)**: A function MUST operate at one level of abstraction. High-level policy must not be mixed with low-level string parsing or byte manipulation.

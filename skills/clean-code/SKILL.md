@@ -2,9 +2,9 @@
 name: clean-code
 description: >-
   Unified clean-code, architecture, and refactoring standard. Enforces CC-* rules,
-  Ousterhout deep modules, Martin Fowler's 23 code smells & 66 refactoring techniques,
-  GoF design patterns, OWASP security-by-design, and TDD. Use when writing, refactoring,
-  auditing code, reviewing PRs, improving codebase architecture, or fixing code smells.
+  complete SOLID, DbC/LoD, naming & comment hygiene, Ousterhout deep modules, Martin
+  Fowler's 23 code smells & 66 refactoring techniques, GoF patterns, OWASP security, and TDD.
+  Use when writing, refactoring, auditing code, reviewing PRs, or fixing code smells.
 ---
 
 # Unified Clean Code & Architecture Standard
@@ -38,6 +38,8 @@ Cite these exact rule IDs during code reviews, refactoring plans, and automated 
 | **`CC-NAM-002`** | Naming | **MUST** | Action verbs for functions (`calculate_total`, `fetch_user`), never passive nouns (`do_calc`). |
 | **`CC-NAM-003`** | Naming | **SHOULD**| Predicate booleans (`isActive`, `hasPermission`, `canProceed`). |
 | **`CC-NAM-004`** | Naming | **MUST** | Plural nouns for collections and arrays (`users`, `orders`). |
+| **`CC-NAM-005`** | Naming | **MUST** | Consistent vocabulary (one word/concept); no Hungarian/type encoding or gratuitous prefixes; idiomatic case. |
+| **`CC-CMT-001`** | Comments | **MUST** | Explain *why*, never *what*; ban commented-out code, journals/bylines, noise, and brace markers. |
 | **`CC-FNC-001`** | Function | **MUST** | Single Level of Abstraction (SLA). Don't mix business policy with byte/string slicing. |
 | **`CC-FNC-002`** | Function | **SHOULD**| $\le 3$ parameters. Bundle $\ge 4$ parameters into a dedicated Parameter Object. |
 | **`CC-FNC-003`** | Function | **MUST** | No boolean control flags. Split `render(user, isPublic)` into two dedicated functions. |
@@ -45,9 +47,11 @@ Cite these exact rule IDs during code reviews, refactoring plans, and automated 
 | **`CC-ARC-001`** | Architecture | **MUST** | Deep Module Preference. Small interface + deep implementation logic. Avoid shallow passthroughs. |
 | **`CC-ARC-002`** | Architecture | **MUST** | Two-Adapter Rule. 1 adapter = hypothetical seam (YAGNI). 2+ adapters = real seam. |
 | **`CC-ARC-003`** | Architecture | **MUST** | Accept external dependencies at the seam (DI); do not construct concrete systems internally. |
+| **`CC-ARC-004`** | Architecture | **MUST** | Directional dependency: inner domain models MUST NOT depend on outer UI or persistence. |
 | **`CC-ERR-001`** | Flow/Error | **MUST** | Guard Clauses first. Flatten nested conditionals with early returns. |
-| **`CC-ERR-002`** | Flow/Error | **MUST** | Explicit typed errors / Result types. No swallowed exceptions or empty `catch` blocks. |
-| **`CC-ERR-003`** | Flow/Error | **MUST** | Fail fast at system boundaries before executing domain logic. |
+| **`CC-ERR-002`** | Flow/Error | **MUST** | Explicit typed errors / Result types over raw strings or silent `null` returns. |
+| **`CC-ERR-003`** | Flow/Error | **MUST** | No swallowed exceptions: `catch` blocks MUST handle, rethrow, or translate with context. |
+| **`CC-ERR-004`** | Flow/Error | **MUST** | Fail fast at system boundaries before executing domain logic. |
 | **`CC-SEC-001`** | Security | **MUST** | Validate all external inputs at the boundary (OWASP A03/A04). |
 | **`CC-SEC-002`** | Security | **MUST** | Zero hardcoded secrets or credentials in source code. |
 | **`CC-SEC-003`** | Security | **MUST** | Safe error responses: never leak internal stack traces or database schemas to clients. |
@@ -100,10 +104,9 @@ Deep Module (Maximize):          Shallow Module (Minimize):
 ### Step-by-Step Audit & Refactoring Workflow:
 1. **Target Identification**: Scope to a specific module, file, recent git diff, or full codebase.
 2. **Multi-Axis Analysis**:
-   - Check SOLID compliance (Single Responsibility, Open/Closed, Dependency Inversion).
-   - Check DRY & clone detection.
-   - Match against the 23 Code Smells catalog.
-   - Identify GoF design pattern opportunities (Strategy, Factory Method, Facade, Adapter).
+   - Check complete SOLID (SRP, OCP, LSP, ISP, DIP), DRY vs. Rule of Three, DbC boundaries, and Law of Demeter.
+   - Check naming & comment hygiene (`CC-NAM-*`, `CC-CMT-001`) and match against the 23 Code Smells catalog.
+   - Identify GoF design pattern opportunities (Strategy, Factory Method, Facade, Adapter) at real seams.
 3. **Structured Finding Card**:
    - Cite Rule ID (e.g. `CC-FNC-001`, `CC-ARC-001`) and Smell Name.
    - Link exact location: `[File.ts:L45-80](file:///path/to/File.ts#L45-L80)`.
@@ -129,6 +132,7 @@ Always consult these companion files for in-depth guidance:
 - **Macro-Architecture & Deep Modules**: [references/01-macro-architecture.md](references/01-macro-architecture.md)
 - **23 Smells, 66 Refactorings & 22 GoF Patterns**: [references/02-code-smells-refactoring.md](references/02-code-smells-refactoring.md)
 - **`CC-*` Rule System, Security & Governance**: [references/03-enterprise-rules-security.md](references/03-enterprise-rules-security.md)
+- **Design Principles, Naming & Comment Standards**: [references/04-principles-naming-comments.md](references/04-principles-naming-comments.md)
 
 ---
 

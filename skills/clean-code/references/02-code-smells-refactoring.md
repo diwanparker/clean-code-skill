@@ -39,6 +39,11 @@ This reference provides a systematic catalog of **23 Code Smells**, **66 Refacto
 22. **Middle Man**: A class whose sole purpose is delegating work to another object. *Fix: Remove Middle Man, Inline Method.*
 23. **Incomplete Library Class**: Third-party library lacking a crucial method. *Fix: Introduce Foreign Method, Introduce Local Extension.*
 
+### Supplemental Smells (Structural & Complexity Indicators)
+*   **High Cyclomatic Complexity**: Too many independent branch paths in one function. *Fix: Decompose Conditional, Replace Conditional with Polymorphism, Extract Method.*
+*   **Magic Numbers / Strings**: Unexplained literal values embedded directly in logic. *Fix: Replace Magic Number with Symbolic Constant, Replace Type Code with Enum/Class.*
+*   **Arrow Anti-Pattern**: Deeply nested `if`/`else` pyramids drifting rightward. *Fix: Replace Nested Conditional with Guard Clauses, Extract Method.*
+
 ---
 
 ## 2. The 66 Refactoring Techniques Index
@@ -138,3 +143,14 @@ This reference provides a systematic catalog of **23 Code Smells**, **66 Refacto
 20. **Strategy**: Define a family of interchangeable algorithms and swap them at runtime.
 21. **Template Method**: Define algorithm skeleton in a base class, allowing overrides of specific steps.
 22. **Visitor**: Add operations to composite object structures without modifying their classes.
+
+---
+
+## 4. Behavior-Preserving Refactoring Guardrails
+
+1. **Preserve Observable Behavior**: Refactoring changes internal structure without altering return values, business rules, or side effects. Verify with deterministic tests before and after each step.
+2. **Prevent Silent Numeric & Boundary Bugs**: When refactoring math or conditionals, watch for integer-division truncation (`1 / 3 == 0` vs `1.0 / 3.0`), implicit narrowing casts (`int += double`), and boundary off-by-one inversions (`>=` vs `>`).
+3. **Parameterize Values or Strategies, Never Type Strings**: When applying *Parameterize Method*, pass the varying data or strategy (`applyDiscount(price, rate)`). Never replace separate methods with a `String type` flag and an `if/else` or `switch` cascade.
+4. **Watch for Chained *Hide Delegate* → *Middle Man***: Wrapping multi-hop calls across 3+ layers creates shallow passthrough *Middle Men*—and leaving old public getters/fields exposed defeats encapsulation. Hide internal structure cleanly or remove trivial forwarding layers.
+5. **Distinguish *Data Class* Smell from Legitimate Data Structures**: DTOs, `record`/value objects, and Parameter Objects (created by *Introduce Parameter Object*) are valid data carriers. The *Data Class* smell targets mutable, exposed-field domain classes that force *Feature Envy* onto callers.
+6. **Ensure Complete Initialization & Real Sync**: Extracted classes (`Extract Class`, `Replace Data Value with Object`) must initialize required state via constructors (avoid all-`null` mutable bags), and `Duplicate Observed Data` requires an actual Observer/Listener sync mechanism.
